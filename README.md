@@ -1,22 +1,22 @@
 # humanica-back
 
-Go API for humanica-front. Uses Postgres (Supabase) and Supabase Storage for photos.
+API ที่เขียนด้วย Go สำหรับ humanica-front ใช้ Postgres (Supabase) เป็นฐานข้อมูล และใช้ Supabase Storage เก็บรูปโปรไฟล์
 
 ## Endpoints
 
-| Method | Path | |
+| Method | Path | คำอธิบาย |
 |---|---|---|
-| POST | `/api/auth/login` | `{ email, password }` → `{ token, employee }` |
-| GET | `/api/profile/{id}` | profile |
-| GET | `/api/profile/{id}/history?days=7` | changes, newest first |
-| GET | `/api/skills/options` | skill list |
-| POST | `/api/upload/photo` | multipart `id`, `file` (JPG/PNG ≤ 2 MB) |
-| POST | `/api/profile/update` | saves only changed fields, logs each one |
+| POST | `/api/auth/login` | รับ `{ email, password }` คืน `{ token, employee }` |
+| GET | `/api/profile/{id}` | ดึงข้อมูลโปรไฟล์ |
+| GET | `/api/profile/{id}/history?days=7` | ประวัติการแก้ไข เรียงจากใหม่ไปเก่า |
+| GET | `/api/skills/options` | รายการทักษะที่เลือกได้ |
+| POST | `/api/upload/photo` | อัปโหลดรูปแบบ multipart (`id`, `file`) รองรับ JPG/PNG ขนาดไม่เกิน 2 MB |
+| POST | `/api/profile/update` | บันทึกเฉพาะช่องที่เปลี่ยน และเก็บประวัติแยกทีละช่อง |
 
-Every endpoint except login needs `Authorization: Bearer <token>`, and an employee can only read or edit their own profile.
+ทุก endpoint ยกเว้น login ต้องแนบ header `Authorization: Bearer <token>` และพนักงานดูหรือแก้ไขได้เฉพาะโปรไฟล์ของตัวเองเท่านั้น
 
-## Layout
+## โครงสร้างโปรเจกต์
 
-- `entities/` – types
-- `repositories/` – SQL (pgx) and Supabase Storage
-- `handlers/` – HTTP, validation, auth
+- `entities/` – type ต่าง ๆ
+- `repositories/` – คำสั่ง SQL (pgx) และการเชื่อมต่อ Supabase Storage
+- `handlers/` – จัดการ HTTP, ตรวจสอบข้อมูล และยืนยันตัวตน
